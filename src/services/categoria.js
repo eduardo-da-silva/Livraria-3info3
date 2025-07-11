@@ -1,8 +1,17 @@
-import axios from 'axios'
+import axios from 'axios';
 
 export class CategoriaService {
-    async buscarCategorias(pagina, filtro) {
-        const response = await axios.get(`https://livraria-marrcandre-2024.onrender.com/api/categorias/?page=${pagina}&search=${filtro}`)
-        return response.data
+  async buscarCategorias(pagina, filtro) {
+    const response = await axios.get(
+      `categorias/?page=${pagina}&search=${filtro}`,
+    );
+    return response.data;
+  }
+  async salvar(categoria) {
+    if (categoria.id) {
+      return await axios.put(`categorias/${categoria.id}/`, categoria);
+    } else {
+      return await axios.post('categorias/', categoria);
     }
+  }
 }
